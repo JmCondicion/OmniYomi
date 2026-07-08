@@ -1,15 +1,11 @@
 import { drizzle } from 'drizzle-orm/expo-sqlite';
-import { openDatabaseSync } from 'expo-sqlite';
-import { useMigrations } from 'drizzle-orm/expo-sqlite/migrator';
-import migrations from '../../drizzle/migrations';
 import { schema } from './schemas';
+import migrations from '../../drizzle/migrations';
 
-const expoDb = openDatabaseSync('reader.db', { enableChangeListener: true });
+export { migrations, schema };
 
-export const drizzleDb = drizzle(expoDb, { schema });
-
-// Call this once near your app root (e.g. in app/_layout.tsx) to run
-// pending migrations before rendering anything that reads from the DB.
-export function useDbMigrations() {
-  return useMigrations(drizzleDb, migrations);
-}  
+// Drizzle instance is now created inside a hook (see useDb.ts) using the
+// SQLiteContext provided by <SQLiteProvider> in _layout.tsx, instead of
+// opening the database eagerly at import time.
+export const DATABASE_NAME = 'reader.db';
+export type DrizzleSchema = typeof schema;
