@@ -1,7 +1,6 @@
 import { fetchJson } from './helpers/fetch';
 import type { Plugin, PluginItem } from '@/plugins/type';
 
-// Allow-listed modules a plugin's code is permitted to `require`.
 const packages: Record<string, unknown> = {
   '@libs/fetch': { fetchJson },
 };
@@ -15,7 +14,6 @@ function initPlugin(pluginId: string, rawCode: string): Plugin {
     return mod;
   };
 
-  /* eslint no-new-func: "off" */
   const factory = Function(
     'require',
     'module',
@@ -47,7 +45,6 @@ export async function installPlugin(pluginUrl: string): Promise<Plugin> {
   if (!res.ok) throw new Error(`Failed to fetch plugin: ${res.status}`);
   const rawCode = await res.text();
 
-  // Fix 2: Clean out query strings or hash tags (#) before deriving the plugin ID
   const cleanUrl = pluginUrl.split('#')[0].split('?')[0];
   const pluginId = cleanUrl.split('/').pop()?.replace('.js', '') ?? pluginUrl;
   
