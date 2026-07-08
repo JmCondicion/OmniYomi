@@ -1,4 +1,3 @@
-// 1. Replaced require('@libs/fetch') with a clean native fetch utility helper
 async function fetchJson(url, options = {}) {
   const response = await fetch(url, options);
   if (!response.ok) {
